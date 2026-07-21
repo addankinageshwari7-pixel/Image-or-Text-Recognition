@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Results · AI Image & Text Recognition{% endblock %}
+{% block content %}
+<section>
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <div>
+        <h2 class="section-title mb-1">Recognition Results</h2>
+        <p class="text-muted mb-0">Processed in {{ entry.elapsed }}s · {{ entry.timestamp }}</p>
+      </div>
+      <a href="{{ url_for('upload') }}" class="btn btn-outline-primary"><i class="bi bi-arrow-left"></i> New Upload</a>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="card p-3">
+          <img class="preview-img" src="{{ url_for('uploaded_file', filename=entry.filename) }}" alt="uploaded" />
+          <div class="mt-3">
+            <div class="d-flex justify-content-between"><span class="text-muted">Top prediction</span><strong>{{ entry.top_label }}</strong></div>
+            <div class="d-flex justify-content-between"><span class="text-muted">Confidence</span><strong>{{ '%.2f' % entry.top_confidence }}%</strong></div>
+            <div class="d-flex justify-content-between"><span class="text-muted">Model</span><strong>MobileNetV2</strong></div>
+            <div class="d-flex justify-content-between"><span class="text-muted">OCR engine</span><strong>EasyOCR</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="card p-4 mb-4">
+          <h5 class="mb-3"><i class="bi bi-bar-chart-line text-brand"></i> Top-5 Predictions</h5>
+          {% for p in entry.predictions %}
+            <div class="pred-row">
+              <div class="pred-label">{{ p.label }}</div>
+              <div class="pred-bar"><div class="pred-fill" style="width: {{ p.confidence }}%"></div></div>
+              <div class="pred-pct">{{ '%.2f' % p.confidence }}%</div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="card p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0"><i class="bi bi-fonts text-brand"></i> Extracted Text</h5>
+            <div class="d-flex gap-2">
+              <button id="copyText" class="btn btn-sm btn-outline-primary"><i class="bi bi-clipboard"></i> Copy</button>
+              <a href="{{ url_for('download_text', entry_id=entry.id) }}" class="btn btn-sm btn-primary"><i class="bi bi-download"></i> Download .txt</a>
+            </div>
+          </div>
+          <div id="ocrText" class="ocr-text">{{ entry.text if entry.text else '(No text detected in this image.)' }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

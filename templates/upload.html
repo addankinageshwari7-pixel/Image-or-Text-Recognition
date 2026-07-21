@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Upload · AI Image & Text Recognition{% endblock %}
+{% block content %}
+<section>
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+        <h2 class="section-title mb-2">Upload an image</h2>
+        <p class="text-muted mb-4">JPG, JPEG or PNG · up to 10 MB. We'll classify the objects and extract text.</p>
+
+        <form method="POST" enctype="multipart/form-data" class="card p-4">
+          <div id="dropzone" class="dropzone mb-3">
+            <i class="bi bi-cloud-arrow-up-fill"></i>
+            <h5 class="mt-2 mb-1">Drag & drop your image here</h5>
+            <div class="small">or click to browse from your device</div>
+            <input id="fileInput" type="file" name="image" accept="image/png,image/jpeg,image/jpg" hidden required />
+          </div>
+
+          <div id="previewWrap" class="d-none text-center mb-3">
+            <img id="previewImg" class="preview-img" alt="preview" />
+            <div class="mt-2 text-muted small" id="fileName"></div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center">
+            <small class="text-muted"><i class="bi bi-shield-check text-brand"></i> Files are processed locally on this server.</small>
+            <button id="submitBtn" class="btn btn-primary" disabled type="submit">
+              <i class="bi bi-cpu"></i> Analyze Image
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

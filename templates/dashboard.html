@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · AI Image & Text Recognition{% endblock %}
+{% block content %}
+<section>
+  <div class="container">
+    <h2 class="section-title mb-4">Dashboard</h2>
+
+    <div class="row g-3 mb-4">
+      <div class="col-md-3 col-6">
+        <div class="card stat-card">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <div class="label">Total Images</div>
+              <div class="value">{{ total }}</div>
+            </div>
+            <div class="icon"><i class="bi bi-images"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="card stat-card">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <div class="label">Avg. Confidence</div>
+              <div class="value">{{ avg_conf }}%</div>
+            </div>
+            <div class="icon"><i class="bi bi-graph-up"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="card stat-card">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <div class="label">Avg. Time</div>
+              <div class="value">{{ avg_time }}s</div>
+            </div>
+            <div class="icon"><i class="bi bi-stopwatch"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="card stat-card">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <div class="label">AI Model</div>
+              <div class="value" style="font-size:1.1rem">MobileNetV2</div>
+            </div>
+            <div class="icon"><i class="bi bi-cpu"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="card p-3 h-100">
+          <h6 class="mb-3">Latest Upload</h6>
+          {% if latest %}
+            <img class="preview-img mb-3" src="{{ url_for('uploaded_file', filename=latest.filename) }}" alt="latest" />
+            <div class="d-flex justify-content-between"><span class="text-muted">Top prediction</span><strong>{{ latest.top_label }}</strong></div>
+            <div class="d-flex justify-content-between"><span class="text-muted">Confidence</span><strong>{{ '%.2f' % latest.top_confidence }}%</strong></div>
+            <div class="d-flex justify-content-between"><span class="text-muted">When</span><strong>{{ latest.timestamp }}</strong></div>
+            <a class="btn btn-outline-primary mt-3" href="{{ url_for('recognition', entry_id=latest.id) }}">View Details</a>
+          {% else %}
+            <p class="text-muted">No uploads yet. <a href="{{ url_for('upload') }}">Upload one</a>.</p>
+          {% endif %}
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="card p-3 h-100">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h6 class="mb-0">Recent Recognitions</h6>
+            <a class="small" href="{{ url_for('history') }}">View all →</a>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead><tr><th>Image</th><th>Prediction</th><th>Confidence</th><th>Time</th><th></th></tr></thead>
+              <tbody>
+              {% for h in history %}
+                <tr>
+                  <td><img src="{{ url_for('uploaded_file', filename=h.filename) }}" style="width:44px;height:44px;object-fit:cover;border-radius:8px" alt="thumb"/></td>
+                  <td>{{ h.top_label }}</td>
+                  <td><span class="badge badge-soft">{{ '%.1f' % h.top_confidence }}%</span></td>
+                  <td class="text-muted small">{{ h.timestamp }}</td>
+                  <td><a href="{{ url_for('recognition', entry_id=h.id) }}" class="btn btn-sm btn-outline-primary">Open</a></td>
+                </tr>
+              {% else %}
+                <tr><td colspan="5" class="text-muted text-center py-4">No history yet.</td></tr>
+              {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

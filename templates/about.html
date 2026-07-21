@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}About · AI Image & Text Recognition{% endblock %}
+{% block content %}
+<section>
+  <div class="container">
+    <h2 class="section-title mb-3">About the Project</h2>
+    <p class="lead text-muted mb-5" style="max-width:760px">
+      A professional AI web application that combines computer vision and optical character
+      recognition to make images searchable, understandable, and actionable.
+    </p>
+
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="card p-4 h-100">
+          <h5><i class="bi bi-bullseye text-brand"></i> Objective</h5>
+          <p class="text-muted mb-0">Provide an easy-to-use interface for uploading images and instantly extracting both visual (object) and textual (OCR) information using state-of-the-art AI models.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card p-4 h-100">
+          <h5><i class="bi bi-stack text-brand"></i> Technologies</h5>
+          <ul class="mb-0 text-muted">
+            <li>Flask · Python 3</li>
+            <li>TensorFlow / Keras (MobileNetV2)</li>
+            <li>EasyOCR (with Tesseract fallback)</li>
+            <li>OpenCV, Pillow, NumPy, Pandas, scikit-learn</li>
+            <li>Bootstrap 5 · Bootstrap Icons</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card p-4 h-100">
+          <h5><i class="bi bi-diagram-3 text-brand"></i> AI Workflow</h5>
+          <ol class="text-muted mb-0">
+            <li>User uploads a JPG/PNG image.</li>
+            <li>Image is resized to 224×224 and preprocessed.</li>
+            <li>MobileNetV2 predicts ImageNet class probabilities.</li>
+            <li>Top-5 predictions are decoded and returned.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card p-4 h-100">
+          <h5><i class="bi bi-textarea-t text-brand"></i> OCR Process</h5>
+          <ol class="text-muted mb-0">
+            <li>Image is passed to EasyOCR reader.</li>
+            <li>Text regions are detected and recognized.</li>
+            <li>Recognized lines are joined into paragraphs.</li>
+            <li>Text is saved as a downloadable .txt file.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <div class="card p-4">
+          <h5><i class="bi bi-people text-brand"></i> Team</h5>
+          <p class="text-muted mb-0">Built as a portfolio-grade project demonstrating full-stack AI application development — from model integration to production-ready UI.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Home · AI Image & Text Recognition{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="badge badge-soft mb-3"><i class="bi bi-stars"></i> AI · Computer Vision · OCR</span>
+        <h1>Recognize objects and extract text from any image.</h1>
+        <p class="lead mt-3">
+          A professional AI web application powered by MobileNetV2 for image
+          classification and EasyOCR for text recognition. Upload an image,
+          get instant insights.
+        </p>
+        <div class="d-flex gap-2 mt-4">
+          <a href="{{ url_for('upload') }}" class="btn btn-primary btn-lg"><i class="bi bi-cloud-arrow-up"></i> Get Started</a>
+          <a href="{{ url_for('about') }}" class="btn btn-outline-primary btn-lg">Learn More</a>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center">
+        <div class="card p-4">
+          <svg viewBox="0 0 500 320" xmlns="http://www.w3.org/2000/svg" style="max-width:100%">
+            <rect x="0" y="0" width="500" height="320" fill="#eaf1ff" rx="16"/>
+            <rect x="40" y="40" width="200" height="240" fill="#fff" stroke="#1e6cff" stroke-width="2" rx="12"/>
+            <circle cx="140" cy="120" r="40" fill="#1e6cff" opacity=".2"/>
+            <circle cx="140" cy="120" r="26" fill="#1e6cff"/>
+            <rect x="70" y="180" width="140" height="10" fill="#1e6cff" opacity=".4" rx="4"/>
+            <rect x="70" y="200" width="100" height="10" fill="#1e6cff" opacity=".25" rx="4"/>
+            <rect x="70" y="220" width="120" height="10" fill="#1e6cff" opacity=".25" rx="4"/>
+            <rect x="270" y="40" width="200" height="115" fill="#fff" stroke="#1e6cff" stroke-width="2" rx="12"/>
+            <text x="290" y="75" font-size="14" fill="#0f172a" font-family="monospace">Object: Cat</text>
+            <text x="290" y="100" font-size="14" fill="#0f172a" font-family="monospace">Confidence: 96%</text>
+            <text x="290" y="125" font-size="14" fill="#0f172a" font-family="monospace">Top-5 ready</text>
+            <rect x="270" y="170" width="200" height="110" fill="#fff" stroke="#1e6cff" stroke-width="2" rx="12"/>
+            <text x="290" y="200" font-size="14" fill="#0f172a" font-family="monospace">OCR: "Hello"</text>
+            <text x="290" y="225" font-size="14" fill="#0f172a" font-family="monospace">Lang: EN</text>
+            <text x="290" y="250" font-size="14" fill="#0f172a" font-family="monospace">Ready to copy</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="section-title text-center mb-2">Everything you need in one app</h2>
+    <p class="text-center text-muted mb-5">Two AI pipelines. One professional dashboard.</p>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card p-4 h-100">
+          <div class="feature-icon"><i class="bi bi-camera"></i></div>
+          <h5>Image Recognition</h5>
+          <p class="text-muted mb-0">Classify uploaded images with MobileNetV2 (ImageNet). See top-5 predictions and confidence scores.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-4 h-100">
+          <div class="feature-icon"><i class="bi bi-fonts"></i></div>
+          <h5>OCR Text Recognition</h5>
+          <p class="text-muted mb-0">Extract clean text from any image using EasyOCR. Copy or download the results.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-4 h-100">
+          <div class="feature-icon"><i class="bi bi-speedometer2"></i></div>
+          <h5>Results Dashboard</h5>
+          <p class="text-muted mb-0">Track average confidence, processing time, and view your full recognition history.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
